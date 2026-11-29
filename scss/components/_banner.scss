@@ -1,0 +1,69 @@
+#banner {
+    position: relative;
+    height: 720px;
+    display: flex;
+    align-items: center;
+
+    .content-wrapper {
+        width: 67%;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        z-index: 9;
+
+        h1 {
+            margin: 0;
+        }
+
+        .description {
+            p {
+                margin: 0;
+            }
+        }
+
+        .button {
+            text-decoration: none;
+            cursor: pointer;
+            margin: 0;
+        }
+    }
+
+    .image-wrapper {
+        position: absolute;
+        top: -80px;
+        right: 0;
+
+        img {
+            display: block;
+            height: 800px;
+            width: auto;
+            max-width: none;
+        }
+    }
+
+    @include media-down($tab) {
+        height: auto;
+        flex-direction: column;
+        gap: $base-padding;
+
+        .content-wrapper {
+            width: 100%;
+            order: 2;
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+
+        .image-wrapper {
+            position: static;
+            order: 1;
+
+            img {
+                height: auto;
+                max-width: 100%;
+            }
+        }
+    }
+}

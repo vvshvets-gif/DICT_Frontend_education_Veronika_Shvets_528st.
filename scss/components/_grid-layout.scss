@@ -1,0 +1,156 @@
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+    gap: $base-padding;
+    min-height: 100vh;
+
+    .grid-header {
+        grid-area: header;
+        display: grid;
+        grid-template-columns: 104px 1fr 104px;
+        align-items: center;
+
+        h1 {
+            grid-column: 2;
+            margin: 0;
+            text-align: center;
+        }
+    }
+
+    .grid-nav {
+        grid-area: nav;
+        padding: $small-padding $base-padding;
+        border: 1px solid var(--grey-color);
+        border-radius: $card-radius;
+
+        .grid-menu {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-auto-flow: column;
+            justify-content: center;
+            gap: $base-padding;
+
+            .menu-link {
+                text-decoration: none;
+                color: var(--primary-text-color);
+                text-transform: uppercase;
+                font-weight: bold;
+
+                &:hover,
+                &.is-active {
+                    color: var(--red-color);
+                }
+            }
+        }
+    }
+
+    .grid-main {
+        grid-area: main;
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        grid-template-areas:
+            "intro intro"
+            "content sidebar";
+        gap: $base-padding;
+
+        .intro {
+            grid-area: intro;
+            margin: 0;
+
+            h2 {
+                margin: 0 0 $small-padding;
+            }
+
+            p {
+                margin: 0;
+            }
+        }
+
+        .content {
+            @include card;
+            grid-area: content;
+
+            h2 {
+                margin: 0 0 $small-padding;
+            }
+        }
+
+        .sidebar {
+            @include card;
+            grid-area: sidebar;
+
+            h3 {
+                margin: 0 0 $small-padding;
+            }
+
+            ul {
+                margin: 0;
+                padding: 0 0 0 18px;
+                display: grid;
+                gap: $small-padding;
+            }
+        }
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $small-padding;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 5 / 3;
+            object-fit: cover;
+            border-radius: $image-radius;
+        }
+    }
+
+    .site-footer {
+        grid-area: footer;
+    }
+
+    @include media-down($tab) {
+        .grid-nav .grid-menu {
+            grid-auto-flow: row;
+            grid-template-columns: repeat(2, 1fr);
+            justify-content: stretch;
+        }
+
+        .grid-main {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "intro"
+                "content"
+                "sidebar";
+        }
+
+        .gallery {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @include media-down($widemob) {
+        .grid-header {
+            grid-template-columns: 104px 1fr;
+
+            h1 {
+                font-size: 28px;
+                text-align: right;
+            }
+        }
+
+        .gallery {
+            grid-template-columns: 1fr;
+        }
+    }
+}
