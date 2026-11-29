@@ -1,0 +1,32 @@
+#specialties {
+    .cards-wrapper {
+        @include flex-row;
+        margin-bottom: $base-padding;
+
+        .card {
+            @include card;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            h3 {
+                margin: 0;
+                font-size: 32px;
+            }
+
+            p {
+                margin: 0;
+                font-weight: 700;
+            }
+
+            @include media-up($tablet) {
+                width: calc(50% - #{$base-padding} / 2);
+
+                h3 {
+                    font-size: 38px;
+                }
+            }
+        }
+    }
+}

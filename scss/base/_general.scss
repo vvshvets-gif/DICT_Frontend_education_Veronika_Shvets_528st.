@@ -1,0 +1,214 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+    max-width: $widedesk;
+    margin: 0 auto;
+    padding: 0 $base-padding;
+}
+
+section {
+    margin: $section-gap 0;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2 {
+    margin: 0 0 $base-padding;
+}
+
+h3 {
+    margin: 0 0 $small-padding;
+}
+
+.button {
+    display: block;
+    background: var(--red-color);
+    color: var(--primary-text-color);
+    width: fit-content;
+    padding: 7px 14px;
+    border-radius: 5px;
+    margin: 40px 0;
+    border: 1px solid var(--red-color);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    p {
+        margin: 0;
+    }
+
+    &:hover {
+        background: var(--red-hover-color);
+        border-color: var(--red-hover-color);
+    }
+
+    &:focus {
+        background: var(--primary-color);
+    }
+
+    &--outline {
+        background: transparent;
+    }
+}
+
+::placeholder {
+    color: var(--silver-color);
+}
+
+.program-title {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    margin-bottom: 30px;
+    border-collapse: collapse;
+
+    caption {
+        padding: $small-padding 0;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    th,
+    td {
+        padding: 8px 14px;
+        border: 1px solid var(--grey-color);
+        text-align: left;
+    }
+
+    thead th {
+        background: var(--grey-color);
+        color: var(--primary-text-color);
+    }
+
+    tfoot {
+        th,
+        td {
+            font-weight: bold;
+        }
+    }
+}
+
+.science {
+    display: flex;
+    flex-direction: column;
+    gap: $base-padding;
+
+    img {
+        width: 100%;
+        border-radius: $image-radius;
+    }
+
+    @include media-up($tablet) {
+        flex-direction: row;
+        align-items: center;
+        gap: 4%;
+
+        img {
+            width: 44%;
+            flex-shrink: 0;
+        }
+
+        .content-wrapper {
+            flex: 1;
+        }
+    }
+}
+
+.partners {
+    padding: $section-gap $base-padding;
+    border-radius: $card-radius;
+    border: 1px solid var(--grey-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+
+    h2 {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    &__logo {
+        width: auto;
+        height: 48px;
+    }
+}
+
+.admission {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 4%;
+
+    h2 {
+        width: 100%;
+    }
+
+    &__img {
+        display: none;
+        width: 38%;
+        border-radius: $image-radius;
+    }
+
+    &__form {
+        width: 100%;
+
+        input,
+        textarea {
+            width: 100%;
+            margin-top: 4px;
+            padding: 8px $small-padding;
+            border: 1px solid var(--grey-color);
+            border-radius: 4px;
+            background: var(--primary-color);
+            color: var(--primary-text-color);
+            font: inherit;
+
+            &:focus {
+                outline: none;
+                border-color: var(--red-color);
+            }
+        }
+
+        fieldset {
+            margin: 0 0 12px;
+            padding: $small-padding 16px 0;
+            border: 1px solid var(--grey-color);
+            border-radius: 8px;
+        }
+    }
+
+    @include media-up($tablet) {
+        &__img {
+            display: block;
+        }
+
+        &__form {
+            width: auto;
+            flex: 1;
+        }
+    }
+}
+
+.contacts {
+    text-align: center;
+
+    address {
+        font-style: normal;
+    }
+}
