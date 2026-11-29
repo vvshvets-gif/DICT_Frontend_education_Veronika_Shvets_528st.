@@ -1,12 +1,11 @@
 header {
     padding: $base-padding 0;
-    border-bottom: 1px solid var(--line-color);
+    border-bottom: 1px solid var(--grey-color);
 
     .logo,
     .main-nav,
     .search,
-    .lang-switch,
-    .theme-toggle {
+    .lang-switch {
         display: inline-block;
         vertical-align: middle;
     }
@@ -41,28 +40,6 @@ header {
 
     .search {
         margin-right: 12px;
-    }
-
-    .logo img,
-    .search img {
-        filter: var(--image-filter);
-    }
-
-    .theme-toggle {
-        margin-left: 12px;
-        padding: 4px 10px;
-        border: 1px solid var(--border-color);
-        border-radius: 5px;
-        background: transparent;
-        color: var(--primary-text-color);
-        font: inherit;
-        cursor: pointer;
-
-        &:hover,
-        &:focus {
-            border-color: var(--red-color);
-            color: var(--red-color);
-        }
     }
 
     @include media-down($desk) {

@@ -6,10 +6,6 @@
   --red-hover-color: #ff1a18;
   --grey-color: #7c7c7c;
   --silver-color: #bfbfbf;
-  --surface-color: #2a2a2a;
-  --line-color: #333333;
-  --border-color: #555555;
-  --image-filter: none;
 }
 
 [data-theme=light] {
@@ -19,15 +15,12 @@
   --red-hover-color: #ff1a18;
   --grey-color: #7c7c7c;
   --silver-color: #bfbfbf;
-  --surface-color: #ececec;
-  --line-color: #dcdcdc;
-  --border-color: #bfbfbf;
-  --image-filter: invert(1) hue-rotate(180deg);
 }
 
 body {
   font-size: 14px;
   font-family: "Comfortaa", sans-serif;
+  color: var(--primary-text-color);
 }
 
 h1,
@@ -90,6 +83,7 @@ small {
   line-height: 1.2;
 }
 
+.scc_large-text,
 .large {
   font-size: 16px;
   line-height: 1.4;
@@ -148,16 +142,19 @@ h3 {
 
 .button {
   display: block;
-  width: fit-content;
-  padding: 7px 14px;
-  border: 1px solid var(--red-color);
-  border-radius: 5px;
-  margin: 40px 0;
   background: var(--red-color);
   color: var(--primary-text-color);
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 5px;
+  margin: 40px 0;
+  border: 1px solid var(--red-color);
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+.button p {
+  margin: 0;
 }
 .button:hover {
   background: var(--red-hover-color);
@@ -226,12 +223,12 @@ table caption {
 table th,
 table td {
   padding: 8px 14px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--grey-color);
   text-align: left;
 }
 table thead th {
-  background: #2c3e50;
-  color: #f8f8f8;
+  background: var(--grey-color);
+  color: var(--primary-text-color);
 }
 table tfoot th,
 table tfoot td {
@@ -258,7 +255,7 @@ table tfoot td {
 .partners {
   padding: 40px 20px;
   border-radius: 20px;
-  background: var(--surface-color);
+  border: 1px solid var(--grey-color);
   text-align: center;
 }
 .partners__logo {
@@ -285,9 +282,9 @@ table tfoot td {
   width: 100%;
   margin-top: 4px;
   padding: 8px 10px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--grey-color);
   border-radius: 4px;
-  background: var(--surface-color);
+  background: var(--primary-color);
   color: var(--primary-text-color);
   font: inherit;
 }
@@ -299,7 +296,7 @@ table tfoot td {
 .admission__form fieldset {
   margin: 0 0 12px;
   padding: 10px 16px 0;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--grey-color);
   border-radius: 8px;
 }
 @media (max-width: 48em) {
@@ -321,13 +318,12 @@ table tfoot td {
 
 header {
   padding: 20px 0;
-  border-bottom: 1px solid var(--line-color);
+  border-bottom: 1px solid var(--grey-color);
 }
 header .logo,
 header .main-nav,
 header .search,
-header .lang-switch,
-header .theme-toggle {
+header .lang-switch {
   display: inline-block;
   vertical-align: middle;
 }
@@ -360,24 +356,6 @@ header .lang-switch a:hover {
 header .search {
   margin-right: 12px;
 }
-header .logo img,
-header .search img {
-  filter: var(--image-filter);
-}
-header .theme-toggle {
-  margin-left: 12px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--primary-text-color);
-  font: inherit;
-  cursor: pointer;
-}
-header .theme-toggle:hover, header .theme-toggle:focus {
-  border-color: var(--red-color);
-  color: var(--red-color);
-}
 @media (max-width: 64em) {
   header .main-nav {
     display: block;
@@ -390,7 +368,7 @@ header .theme-toggle:hover, header .theme-toggle:focus {
 
 footer {
   padding: 40px 0;
-  border-top: 1px solid var(--line-color);
+  border-top: 1px solid var(--grey-color);
   text-align: center;
 }
 footer address {

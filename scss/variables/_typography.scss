@@ -1,6 +1,7 @@
 body {
     font-size: 14px;
     font-family: $comfortaa;
+    color: var(--primary-text-color);
 }
 
 h1,
@@ -63,6 +64,7 @@ small {
     line-height: 1.2;
 }
 
+.scc_large-text,
 .large {
     font-size: 16px;
     line-height: 1.4;
