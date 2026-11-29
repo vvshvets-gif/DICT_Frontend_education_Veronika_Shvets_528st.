@@ -1,11 +1,12 @@
 #banner {
     position: relative;
-    height: 720px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: $base-padding;
 
     .content-wrapper {
-        width: 67%;
+        width: 100%;
+        order: 2;
         display: flex;
         flex-direction: column;
         gap: 30px;
@@ -30,40 +31,43 @@
     }
 
     .image-wrapper {
-        position: absolute;
-        top: -80px;
-        right: 0;
+        order: 1;
+        width: 100%;
 
         img {
             display: block;
-            height: 800px;
-            width: auto;
-            max-width: none;
+            width: 100%;
+            height: auto;
         }
     }
 
-    @include media-down($tab) {
-        height: auto;
-        flex-direction: column;
-        gap: $base-padding;
+    @include media-up($tablet) {
+        flex-direction: row;
+        align-items: center;
 
         .content-wrapper {
-            width: 100%;
-            order: 2;
-
-            h1 {
-                font-size: 28px;
-            }
+            width: 55%;
+            order: 1;
         }
 
         .image-wrapper {
-            position: static;
-            order: 1;
+            width: 45%;
+            order: 2;
+        }
+    }
 
-            img {
-                height: auto;
-                max-width: 100%;
-            }
+    @include media-up($desktop) {
+        height: 720px;
+
+        .content-wrapper {
+            width: 67%;
+        }
+
+        .image-wrapper {
+            position: absolute;
+            top: -80px;
+            right: 0;
+            width: 60%;
         }
     }
 }

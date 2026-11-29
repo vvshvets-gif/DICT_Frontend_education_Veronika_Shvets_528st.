@@ -7,7 +7,6 @@
 body {
     background: var(--primary-color);
     color: var(--primary-text-color);
-    line-height: 1.5;
     max-width: $widedesk;
     margin: 0 auto;
     padding: 0 $base-padding;
@@ -104,26 +103,26 @@ table {
 
 .science {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 4%;
+    flex-direction: column;
+    gap: $base-padding;
 
     img {
-        width: 44%;
-        flex-shrink: 0;
+        width: 100%;
         border-radius: $image-radius;
     }
 
-    .content-wrapper {
-        flex: 1;
-    }
-
-    @include media-down($tab) {
-        flex-direction: column;
-        gap: $base-padding;
+    @include media-up($tablet) {
+        flex-direction: row;
+        align-items: center;
+        gap: 4%;
 
         img {
-            width: 100%;
+            width: 44%;
+            flex-shrink: 0;
+        }
+
+        .content-wrapper {
+            flex: 1;
         }
     }
 }
@@ -161,12 +160,13 @@ table {
     }
 
     &__img {
+        display: none;
         width: 38%;
         border-radius: $image-radius;
     }
 
     &__form {
-        flex: 1;
+        width: 100%;
 
         input,
         textarea {
@@ -193,13 +193,14 @@ table {
         }
     }
 
-    @include media-down($tab) {
+    @include media-up($tablet) {
         &__img {
-            display: none;
+            display: block;
         }
 
         &__form {
-            width: 100%;
+            width: auto;
+            flex: 1;
         }
     }
 }

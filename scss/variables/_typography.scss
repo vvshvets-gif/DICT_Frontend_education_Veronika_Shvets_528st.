@@ -1,5 +1,6 @@
 body {
     font-size: 14px;
+    line-height: 1.4;
     font-family: $comfortaa;
     color: var(--primary-text-color);
 }
@@ -23,38 +24,38 @@ h6,
 
 h1,
 .h1 {
-    font-size: 38px;
+    font-size: 28px;
 }
 
 h2,
 .h2 {
-    font-size: 32px;
+    font-size: 26px;
 }
 
 h3,
 .h3 {
-    font-size: 28px;
+    font-size: 24px;
 }
 
 h4,
 .h4 {
-    font-size: 24px;
+    font-size: 22px;
 }
 
 h5,
 .h5 {
-    font-size: 18px;
+    font-size: 20px;
 }
 
 h6,
 .h6 {
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .p,
 p {
     font-size: 14px;
-    line-height: 1.2;
+    line-height: 1.4;
     margin: 12px 0;
 }
 
@@ -88,4 +89,74 @@ strong {
 
 em {
     font-style: italic;
+}
+
+@include media-up($tablet) {
+    body,
+    .p,
+    p {
+        font-size: 16px;
+    }
+
+    h1,
+    .h1 {
+        font-size: 32px;
+    }
+
+    h2,
+    .h2 {
+        font-size: 28px;
+    }
+
+    h3,
+    .h3 {
+        font-size: 26px;
+    }
+
+    h4,
+    .h4 {
+        font-size: 24px;
+    }
+
+    h5,
+    .h5 {
+        font-size: 22px;
+    }
+
+    h6,
+    .h6 {
+        font-size: 20px;
+    }
+}
+
+@include media-up($desktop) {
+    h1,
+    .h1 {
+        font-size: 36px;
+    }
+
+    h2,
+    .h2 {
+        font-size: 32px;
+    }
+
+    h3,
+    .h3 {
+        font-size: 30px;
+    }
+
+    h4,
+    .h4 {
+        font-size: 28px;
+    }
+
+    h5,
+    .h5 {
+        font-size: 24px;
+    }
+
+    h6,
+    .h6 {
+        font-size: 22px;
+    }
 }

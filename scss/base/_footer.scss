@@ -2,10 +2,10 @@ footer {
     padding: $section-gap 0;
     border-top: 1px solid var(--grey-color);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
     gap: $base-padding;
+    text-align: center;
 
     address {
         font-style: normal;
@@ -14,18 +14,43 @@ footer {
         p {
             margin: 4px 0;
         }
+    }
 
-        &:last-of-type {
+    @include media-up($tablet) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        text-align: left;
+
+        address:first-of-type {
+            order: 1;
+            width: 48%;
+        }
+
+        address:last-of-type {
+            order: 2;
+            width: 48%;
             text-align: right;
+        }
+
+        img {
+            order: 3;
+        }
+
+        > p {
+            order: 4;
         }
     }
 
-    @include media-down($tab) {
-        flex-direction: column;
-        text-align: center;
+    @include media-up($desktop) {
+        flex-wrap: nowrap;
 
-        address:last-of-type {
-            text-align: center;
+        address:first-of-type,
+        address:last-of-type,
+        img,
+        > p {
+            order: 0;
+            width: auto;
         }
     }
 }

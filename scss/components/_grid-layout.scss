@@ -13,29 +13,36 @@
     .grid-header {
         grid-area: header;
         display: grid;
-        grid-template-columns: 104px 1fr 104px;
+        grid-template-columns: 104px 1fr;
         align-items: center;
 
         h1 {
-            grid-column: 2;
             margin: 0;
-            text-align: center;
+            text-align: right;
         }
     }
 
     .grid-nav {
         grid-area: nav;
+        position: relative;
+        display: grid;
         padding: $small-padding $base-padding;
         border: 1px solid var(--grey-color);
         border-radius: $card-radius;
+
+        .burger-menu {
+            justify-self: end;
+
+            .menu-toggle {
+                margin: 0;
+            }
+        }
 
         .grid-menu {
             margin: 0;
             padding: 0;
             list-style: none;
-            display: grid;
-            grid-auto-flow: column;
-            justify-content: center;
+            display: none;
             gap: $base-padding;
 
             .menu-link {
@@ -49,16 +56,30 @@
                     color: var(--red-color);
                 }
             }
+
+            &.show {
+                display: grid;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: $base-padding;
+                z-index: 10;
+                background: var(--primary-color);
+                border: 1px solid var(--grey-color);
+                border-radius: $card-radius;
+            }
         }
     }
 
     .grid-main {
         grid-area: main;
         display: grid;
-        grid-template-columns: 3fr 1fr;
+        grid-template-columns: 1fr;
         grid-template-areas:
-            "intro intro"
-            "content sidebar";
+            "intro"
+            "content"
+            "sidebar";
         gap: $base-padding;
 
         .intro {
@@ -102,7 +123,7 @@
 
     .gallery {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
         gap: $small-padding;
 
         img {
@@ -119,19 +140,25 @@
         grid-area: footer;
     }
 
-    @include media-down($tab) {
-        .grid-nav .grid-menu {
-            grid-auto-flow: row;
+    @include media-up($tablet) {
+        .grid-header {
+            grid-template-columns: 104px 1fr 104px;
+
+            h1 {
+                grid-column: 2;
+                text-align: center;
+            }
+        }
+
+        .grid-nav .grid-menu.show {
             grid-template-columns: repeat(2, 1fr);
-            justify-content: stretch;
         }
 
         .grid-main {
-            grid-template-columns: 1fr;
+            grid-template-columns: 2fr 1fr;
             grid-template-areas:
-                "intro"
-                "content"
-                "sidebar";
+                "intro intro"
+                "content sidebar";
         }
 
         .gallery {
@@ -139,18 +166,35 @@
         }
     }
 
-    @include media-down($widemob) {
-        .grid-header {
-            grid-template-columns: 104px 1fr;
+    @include media-up($desktop) {
+        .grid-nav {
+            .burger-menu {
+                display: none;
+            }
 
-            h1 {
-                font-size: 28px;
-                text-align: right;
+            .grid-menu,
+            .grid-menu.show {
+                display: grid;
+                grid-auto-flow: column;
+                grid-template-columns: none;
+                justify-content: center;
+                position: static;
+                width: auto;
+                padding: 0;
+                background: none;
+                border: 0;
             }
         }
 
+        .grid-main {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-areas:
+                "intro intro intro intro"
+                "content content content sidebar";
+        }
+
         .gallery {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(3, 1fr);
         }
     }
 }
