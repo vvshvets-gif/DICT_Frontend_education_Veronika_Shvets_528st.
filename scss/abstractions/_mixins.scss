@@ -1,0 +1,26 @@
+@mixin card {
+    padding: $base-padding;
+    border-radius: $card-radius;
+    border: 1px solid var(--grey-color);
+}
+
+@mixin divider($color: var(--red-color)) {
+    border-right: 1px solid $color;
+
+    &:last-child {
+        border-right: none;
+    }
+}
+
+@mixin flex-row($gap: $base-padding) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: $gap;
+}
+
+@mixin media-down($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}

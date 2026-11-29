@@ -1,0 +1,31 @@
+footer {
+    padding: $section-gap 0;
+    border-top: 1px solid var(--grey-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: $base-padding;
+
+    address {
+        font-style: normal;
+        font-size: 12px;
+
+        p {
+            margin: 4px 0;
+        }
+
+        &:last-of-type {
+            text-align: right;
+        }
+    }
+
+    @include media-down($tab) {
+        flex-direction: column;
+        text-align: center;
+
+        address:last-of-type {
+            text-align: center;
+        }
+    }
+}

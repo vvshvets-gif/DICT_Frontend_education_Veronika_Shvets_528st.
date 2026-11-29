@@ -1,0 +1,34 @@
+#in-numbers {
+    .cards-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+
+        .card {
+            @include divider;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            text-align: center;
+
+            h3 {
+                margin: 0;
+                font-size: 38px;
+            }
+
+            p {
+                margin: 0;
+            }
+
+            @include media-down($widestmob) {
+                flex: 0 0 50%;
+
+                &:nth-child(2n) {
+                    border-right: none;
+                }
+            }
+        }
+    }
+}
