@@ -1,37 +1,46 @@
 #feedbacks {
     .cards-wrapper {
+        @include flex-row;
+
         .card {
             @include card;
-            @include inline-column(23.5%);
-            margin: 0 1% $base-padding 0;
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
 
             blockquote {
                 margin: 0 0 16px;
+                flex-grow: 1;
             }
 
             .avatar {
-                float: left;
-                margin-right: 12px;
+                position: absolute;
+                left: $base-padding;
+                bottom: $base-padding;
             }
 
-            h3 {
-                margin: 0;
+            > h3,
+            > p:last-child {
+                margin: 0 0 0 60px;
+            }
+
+            > h3 {
                 font-size: 16px;
             }
 
-            p:last-child {
-                margin: 0;
+            > p:last-child {
                 color: var(--grey-color);
                 font-size: 12px;
+                min-height: 26px;
             }
 
             @include media-down($desk) {
-                width: 48%;
+                flex: 0 0 calc(50% - 10px);
             }
 
             @include media-down($widestmob) {
-                width: 100%;
-                margin-right: 0;
+                flex-basis: 100%;
             }
         }
     }

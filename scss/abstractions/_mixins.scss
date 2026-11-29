@@ -12,10 +12,11 @@
     }
 }
 
-@mixin inline-column($width) {
-    display: inline-block;
-    vertical-align: top;
-    width: $width;
+@mixin flex-row($gap: $base-padding) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: $gap;
 }
 
 @mixin media-down($breakpoint) {

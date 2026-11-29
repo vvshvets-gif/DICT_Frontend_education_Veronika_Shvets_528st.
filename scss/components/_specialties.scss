@@ -1,9 +1,14 @@
 #specialties {
     .cards-wrapper {
+        @include flex-row;
+        margin-bottom: $base-padding;
+
         .card {
             @include card;
-            @include inline-column(48%);
-            margin: 0 1% $base-padding 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
 
             h3 {
                 margin: 0;
@@ -17,8 +22,7 @@
             }
 
             @include media-down($widestmob) {
-                width: 100%;
-                margin-right: 0;
+                flex-basis: 100%;
             }
         }
     }

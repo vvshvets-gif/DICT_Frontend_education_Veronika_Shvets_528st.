@@ -6,9 +6,14 @@
     }
 
     .news-cards {
+        display: flex;
+        flex-wrap: wrap;
+
         .news-card {
-            @include inline-column(24.5%);
             @include divider;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
 
             img {
                 display: block;
@@ -17,6 +22,9 @@
 
             .content-wrapper {
                 padding: 10px;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
 
                 h3 {
                     font-size: 16px;
@@ -24,6 +32,7 @@
 
                 p {
                     color: var(--grey-color);
+                    flex-grow: 1;
                 }
 
                 time {
@@ -32,7 +41,7 @@
             }
 
             @include media-down($tab) {
-                width: 49%;
+                flex: 0 0 50%;
 
                 &:nth-child(2n) {
                     border-right: none;
@@ -40,7 +49,7 @@
             }
 
             @include media-down($widemob) {
-                width: 100%;
+                flex-basis: 100%;
                 border-right: none;
             }
         }
