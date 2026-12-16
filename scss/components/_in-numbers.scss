@@ -1,0 +1,52 @@
+#in-numbers {
+    .cards-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+
+        .card {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--red-color);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            h3 {
+                margin: 0;
+                font-size: 38px;
+            }
+
+            p {
+                margin: 0;
+            }
+
+            @include media-up($tablet) {
+                width: 50%;
+                border-bottom: none;
+                border-right: 1px solid var(--red-color);
+
+                &:nth-child(2n) {
+                    border-right: none;
+                }
+            }
+
+            @include media-up($desktop) {
+                width: 25%;
+
+                &:nth-child(2n) {
+                    border-right: 1px solid var(--red-color);
+                }
+
+                &:last-child {
+                    border-right: none;
+                }
+            }
+        }
+    }
+}

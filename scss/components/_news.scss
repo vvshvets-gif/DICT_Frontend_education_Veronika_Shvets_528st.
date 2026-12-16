@@ -1,0 +1,103 @@
+#news {
+    .news-video {
+        display: block;
+        margin: 0 auto 30px;
+        border-radius: $image-radius;
+    }
+
+    .news-cards {
+        position: relative;
+        overflow: hidden;
+
+        .slick-list {
+            margin-right: -1px;
+        }
+
+        .slick-track {
+            display: flex;
+        }
+
+        .news-card {
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--red-color);
+
+            img {
+                display: block;
+                width: 100%;
+            }
+
+            .content-wrapper {
+                padding: 10px;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+
+                h3 {
+                    font-size: 16px;
+                }
+
+                p {
+                    color: var(--grey-color);
+                    flex-grow: 1;
+                }
+
+                time {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        .slick {
+            position: absolute;
+            top: 30%;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: var(--red-color);
+            color: var(--primary-text-color);
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+
+            &:hover {
+                background: var(--red-hover-color);
+            }
+
+            i {
+                display: block;
+                width: 10px;
+                height: 10px;
+                margin: 0 auto;
+                border-left: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+            }
+
+            &.prev {
+                left: 10px;
+
+                i {
+                    transform: translateX(2px) rotate(45deg);
+                }
+            }
+
+            &.next {
+                right: 10px;
+
+                i {
+                    transform: translateX(-2px) rotate(-135deg);
+                }
+            }
+        }
+    }
+
+    .button--outline {
+        display: block;
+        width: 200px;
+        margin: 30px auto 0;
+        text-align: center;
+    }
+}

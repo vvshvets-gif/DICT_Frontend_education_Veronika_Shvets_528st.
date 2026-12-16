@@ -1,0 +1,56 @@
+footer {
+    padding: $section-gap 0;
+    border-top: 1px solid var(--grey-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $base-padding;
+    text-align: center;
+
+    address {
+        font-style: normal;
+        font-size: 12px;
+
+        p {
+            margin: 4px 0;
+        }
+    }
+
+    @include media-up($tablet) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        text-align: left;
+
+        address:first-of-type {
+            order: 1;
+            width: 48%;
+        }
+
+        address:last-of-type {
+            order: 2;
+            width: 48%;
+            text-align: right;
+        }
+
+        img {
+            order: 3;
+        }
+
+        > p {
+            order: 4;
+        }
+    }
+
+    @include media-up($desktop) {
+        flex-wrap: nowrap;
+
+        address:first-of-type,
+        address:last-of-type,
+        img,
+        > p {
+            order: 0;
+            width: auto;
+        }
+    }
+}

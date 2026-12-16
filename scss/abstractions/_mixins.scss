@@ -1,0 +1,18 @@
+@mixin card {
+    padding: $base-padding;
+    border-radius: $card-radius;
+    border: 1px solid var(--grey-color);
+}
+
+@mixin flex-row($gap: $base-padding) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: $gap;
+}
+
+@mixin media-up($breakpoint) {
+    @media (min-width: $breakpoint) {
+        @content;
+    }
+}
