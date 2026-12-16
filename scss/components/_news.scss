@@ -6,13 +6,22 @@
     }
 
     .news-cards {
-        display: flex;
-        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+
+        .slick-list {
+            margin-right: -1px;
+        }
+
+        .slick-track {
+            display: flex;
+        }
 
         .news-card {
-            width: 100%;
+            height: auto;
             display: flex;
             flex-direction: column;
+            border-right: 1px solid var(--red-color);
 
             img {
                 display: block;
@@ -38,25 +47,48 @@
                     font-size: 12px;
                 }
             }
+        }
 
-            @include media-up($tablet) {
-                width: 50%;
-                border-right: 1px solid var(--red-color);
+        .slick {
+            position: absolute;
+            top: 30%;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: var(--red-color);
+            color: var(--primary-text-color);
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
 
-                &:nth-child(2n) {
-                    border-right: none;
+            &:hover {
+                background: var(--red-hover-color);
+            }
+
+            i {
+                display: block;
+                width: 10px;
+                height: 10px;
+                margin: 0 auto;
+                border-left: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+            }
+
+            &.prev {
+                left: 10px;
+
+                i {
+                    transform: translateX(2px) rotate(45deg);
                 }
             }
 
-            @include media-up($desktop) {
-                width: 25%;
+            &.next {
+                right: 10px;
 
-                &:nth-child(2n) {
-                    border-right: 1px solid var(--red-color);
-                }
-
-                &:last-child {
-                    border-right: none;
+                i {
+                    transform: translateX(-2px) rotate(-135deg);
                 }
             }
         }
